@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Anak - Materi Hobi</title>
+  <style>
+    :root{
+      --bg:#f7fbff;--card:#ffffff;--primary:#2b7cff;--primary-dark:#155bd6;--soft:#e8f1ff;--text:#1f2937;--muted:#6b7280;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:linear-gradient(180deg,#e8f6ff 0%,#fffaf0 100%);color:var(--text);line-height:1.5}
+    header{background:linear-gradient(135deg,#2b7cff,#7c3aed);color:white;padding:28px 16px;text-align:center;border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:0 8px 18px rgba(0,0,0,.14)}
+    header h1{margin:0;font-size:clamp(24px,4vw,42px)}
+    header p{margin:8px auto 0;max-width:760px;font-size:16px;opacity:.95}
+    main{max-width:980px;margin:24px auto;padding:0 14px 40px}
+    .toolbar{position:sticky;top:0;z-index:5;background:rgba(247,251,255,.94);backdrop-filter:blur(8px);padding:12px;border-radius:18px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+    button,.tab{border:0;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--primary-dark);transition:.2s}
+    button:hover,.tab:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+    button.primary{background:var(--primary);color:#fff}.tab.active{background:var(--primary);color:white}
+    .score{font-weight:800;padding:8px 12px;border-radius:12px;background:#fff7ed;color:#9a3412}
+    section{display:none}.active-section{display:block}
+    .card{background:var(--card);border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 6px 18px rgba(0,0,0,.08);border:1px solid rgba(43,124,255,.12)}
+    .q-title{font-weight:800;font-size:17px;margin-bottom:10px}.options{display:grid;gap:8px;margin-top:8px}
+    label.option{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:2px solid #e5e7eb;border-radius:14px;padding:10px;cursor:pointer}
+    label.option:hover{border-color:#93c5fd;background:#eff6ff} input[type="text"],textarea,select{width:100%;padding:12px;border:2px solid #dbeafe;border-radius:14px;font-size:15px;background:#fff} textarea{min-height:92px;resize:vertical}
+    .feedback{margin-top:10px;font-weight:700}.correct{color:var(--ok)}.wrong{color:var(--bad)}.hint{color:var(--muted);font-size:14px;margin-top:6px}.badge{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;margin-bottom:8px}.footer-note{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}.answer-key{background:#f0fdf4;border-left:6px solid var(--ok)}
+    @media print{.toolbar,button{display:none!important}section{display:block!important}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}body{background:white}header{box-shadow:none;border-radius:0}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌈 Latihan Anak: Materi Hobi</h1>
+    <p>Pilih jenis soal, kerjakan, lalu tekan tombol periksa. Cocok untuk latihan mandiri atau bersama guru/orang tua.</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <button class="tab active" data-target="pg">Pilihan Ganda</button>
+      <button class="tab" data-target="pgk">PG Kompleks</button>
+      <button class="tab" data-target="kategori">Kategori</button>
+      <button class="tab" data-target="isian">Isian</button>
+      <button class="tab" data-target="uraian">Uraian</button>
+      <button class="primary" onclick="checkAll()">Periksa Jawaban</button>
+      <button onclick="resetAll()">Ulangi</button>
+      <button onclick="window.print()">Cetak</button>
+      <span class="score" id="score">Skor: -</span>
+    </div>
+
+    <section id="pg" class="active-section"><h2>📝 A. Pilihan Ganda</h2><div id="pg-list"></div></section>
+    <section id="pgk"><h2>✅ B. Pilihan Ganda Kompleks</h2><p class="hint">Pilih semua jawaban yang benar.</p><div id="pgk-list"></div></section>
+    <section id="kategori"><h2>🧩 C. Pilihan Ganda Kompleks Kategori</h2><p class="hint">A = Hobi di rumah, B = Hobi di luar rumah, C = Hobi di sekolah.</p><div id="kategori-list"></div></section>
+    <section id="isian"><h2>✏️ D. Isian Singkat</h2><div id="isian-list"></div></section>
+    <section id="uraian"><h2>📚 E. Uraian</h2><p class="hint">Jawaban uraian diperiksa oleh guru/orang tua. Contoh jawaban tersedia setelah tombol periksa ditekan.</p><div id="uraian-list"></div></section>
+    <p class="footer-note">Materi latihan: hobi di rumah, hobi di luar rumah, hobi di sekolah, manfaat hobi, dan sikap baik saat melakukan hobi.</p>
+  </main>
+<script>
+const pg=[
+['Hobi disebut juga dengan ....',['pekerjaan','kegemaran','kewajiban','hukuman'],1],['Hobi dilakukan untuk mengisi ....',['waktu luang','waktu tidur','waktu ujian','waktu sakit'],0],['Hobi merupakan kegiatan yang ....',['membosankan','menyenangkan','merugikan','menakutkan'],1],['Berikut ini contoh hobi di rumah adalah ....',['membaca buku','bermain sepak bola di lapangan','bersepeda di jalan','olahraga di halaman sekolah'],0],['Buku disebut sebagai ....',['teman tidur','jendela dunia','alat bermain','hiasan rumah'],1],['Membaca buku dapat menambah ....',['rasa lapar','wawasan','rasa kantuk','suara merdu'],1],['Lala memiliki hobi ....',['memasak','menggambar','bersepeda','menari'],1],['Saat menggambar, Lala membutuhkan ....',['bola dan sepatu','pensil dan krayon','panci dan kompor','sepeda dan helm'],1],['Dani memiliki hobi ....',['menyanyi','berkebun','membaca','bermain bola'],0],['Jika ingin pandai menyanyi, kita perlu ....',['tidur terus','belajar dan berlatih','bermain saja','lupa waktu'],1],['Memasak harus dilakukan dengan ....',['tergesa-gesa','hati-hati','marah-marah','sembarangan'],1],['Api kompor dapat membahayakan jika kita ....',['berhati-hati','belajar memasak','tidak berhati-hati','meminta bantuan ibu'],2],['Berkebun membuat lingkungan menjadi ....',['kotor','asri','rusak','berisik'],1],['Bersepeda membuat badan menjadi ....',['sakit','sehat','lemah','malas'],1],['Damar biasa bersepeda pada ....',['pagi buta','sore hari','tengah malam','saat pelajaran'],1],['Bermain sepak bola dapat melatih ....',['kerja sama','malas belajar','lupa waktu','berisik'],0],['Saat melakukan hobi di luar rumah, kita harus ....',['berpamitan kepada orang tua','pergi diam-diam','tidak peduli waktu','bermain sampai malam'],0],['Hobi di sekolah dapat dilakukan saat ....',['jam istirahat','guru menjelaskan','ujian berlangsung','upacara bendera'],0],['Perpustakaan adalah tempat untuk ....',['bermain bola','membaca dan meminjam buku','memasak','bersepeda'],1],['Bhinneka Tunggal Ika berarti ....',['berbeda-beda tetapi tetap satu','semua harus sama','tidak boleh berbeda','hanya satu hobi'],0]
+];
+const pgk=[
+['Yang termasuk pengertian hobi adalah ....',['kegiatan yang disukai','kegiatan menyenangkan','kegiatan positif','kegiatan yang selalu merugikan'],[0,1,2]],['Tempat melakukan hobi dapat berada di ....',['rumah','sekolah','luar rumah','tempat yang membahayakan'],[0,1,2]],['Contoh hobi di rumah adalah ....',['membaca buku','menggambar','menyanyi','bersepeda di jalan raya'],[0,1,2]],['Manfaat membaca buku adalah ....',['menambah wawasan','menambah pengetahuan','mendapat ilmu baru','membuat malas belajar'],[0,1,2]],['Peralatan untuk menggambar antara lain ....',['pensil','krayon','buku gambar','panci'],[0,1,2]],['Hal yang dapat digambar adalah ....',['pemandangan alam','tumbuhan','hewan','benda di sekitar'],[0,1,2,3]],['Agar cita-cita menjadi pelukis terwujud, Lala harus ....',['terus belajar','berlatih','tidak lupa waktu','berhenti belajar'],[0,1,2]],['Agar pandai menyanyi, seseorang perlu ....',['belajar teknik menyanyi','berlatih menyanyi','terus belajar','menyanyi sampai tengah malam'],[0,1,2]],['Saat memasak, kita harus berhati-hati karena ....',['api kompor berbahaya','bisa menyebabkan luka','bisa menyebabkan kebakaran','memasak tidak boleh dipelajari'],[0,1,2]],['Manfaat berkebun adalah ....',['lingkungan menjadi asri','udara menjadi sejuk','udara menjadi segar','lingkungan menjadi rusak'],[0,1,2]],['Tanaman yang dapat ditanam saat berkebun adalah ....',['bunga','buah-buahan','sayuran','batu'],[0,1,2]],['Tempat yang sesuai untuk bersepeda adalah ....',['taman','halaman rumah','jalanan','kamar tidur'],[0,1,2]],['Sikap Damar saat bersepeda adalah ....',['berpamitan kepada orang tua','tidak lupa waktu','pulang pukul lima','membuat orang tua cemas'],[0,1,2]],['Manfaat bermain sepak bola adalah ....',['membuat badan sehat','menambah teman','melatih kerja sama','membuat malas membantu'],[0,1,2]],['Saat bermain sepak bola, kita harus bersikap ....',['jujur','sportif','menghargai teman','curang'],[0,1,2]],['Hal yang harus diperhatikan saat melakukan hobi adalah ....',['tidak boleh lupa waktu','tetap menjalankan kewajiban','melakukan hobi saat senggang','melupakan belajar'],[0,1,2]],['Contoh hobi di sekolah adalah ....',['olahraga','membaca buku di perpustakaan','bermain alat musik','menari'],[0,1,2,3]],['Aturan di perpustakaan adalah ....',['tidak berisik','bersikap tenang','mematuhi aturan','berlari-lari'],[0,1,2]],['Contoh alat musik yang disebutkan dalam materi adalah ....',['gitar','pianika','seruling','kompor'],[0,1,2]],['Manfaat hobi adalah ....',['melatih keterampilan','meningkatkan kecerdasan','membuat hati senang','mengisi waktu luang dengan hal positif'],[0,1,2,3]]
+];
+const kat=[['Membaca buku di kamar.','A'],['Menggambar di rumah.','A'],['Menyanyi di kamar.','A'],['Memasak bersama ibu.','A'],['Berkebun di kebun rumah.','B'],['Bersepeda di taman.','B'],['Bermain sepak bola di lapangan.','B'],['Membaca buku di perpustakaan.','C'],['Bermain alat musik bersama teman di sekolah.','C'],['Menari di aula sekolah.','C'],['Olahraga di halaman sekolah.','C'],['Menyanyi saat istirahat di sekolah.','C'],['Damar bersepeda di jalanan sekitar rumah.','B'],['Lala menggambar saat waktu senggang di kamar.','A'],['Dani menyanyi di ruang tamu.','A'],['Menanam sayuran di kebun rumah.','B'],['Meminjam buku di perpustakaan.','C'],['Mengikuti ekstrakurikuler menari.','C'],['Bermain bola voli di lapangan sekolah.','C'],['Membaca buku di tempat terang di rumah.','A']];
+const isian=[['Hobi disebut juga ....',['kegemaran']],['Hobi dilakukan untuk mengisi waktu ....',['luang']],['Hobi setiap orang dapat ....',['berbeda']],['Membaca buku sangat ....',['penting','bermanfaat']],['Buku adalah jendela ....',['dunia']],['Membaca buku dapat menambah ....',['wawasan','pengetahuan']],['Lala memiliki hobi ....',['menggambar']],['Peralatan menggambar antara lain pensil, krayon, pensil warna, dan ....',['buku gambar']],['Menggambar perlu ....',['imajinasi']],['Dani memiliki hobi ....',['menyanyi']],['Jika hobi menyanyi, kita perlu belajar teknik ....',['menyanyi']],['Memasak perlu dilakukan dengan ....',['hati-hati','hati hati']],['Api kompor dapat menyebabkan luka bahkan ....',['kebakaran']],['Berkebun membuat udara menjadi sejuk dan ....',['segar']],['Bersepeda membuat badan menjadi ....',['sehat']],['Sebelum bersepeda ke luar rumah, sebaiknya kita berpamitan kepada ....',['orang tua']],['Bermain sepak bola melatih ....',['kerja sama','kerjasama']],['Di perpustakaan kita tidak boleh ....',['berisik']],['Ekstrakurikuler adalah kegiatan ....',['tambahan']],['Kita harus saling menghargai hobi ....',['teman']]];
+const uraianQ=['Jelaskan pengertian hobi!','Mengapa hobi disebut kegiatan positif?','Sebutkan tiga contoh hobi yang dapat dilakukan di rumah!','Mengapa membaca buku disebut bermanfaat?','Mengapa membaca buku sebaiknya dilakukan di tempat terang?','Sebutkan alat-alat yang dibutuhkan untuk menggambar!','Mengapa orang yang hobi menggambar dapat menjadi kreatif?','Apa yang harus dilakukan agar cita-cita menjadi pelukis dapat terwujud?','Mengapa menyanyi termasuk hobi yang menyenangkan?','Apa yang harus dilakukan agar dapat menyanyi dengan baik?','Mengapa memasak harus dilakukan dengan hati-hati?','Sebutkan manfaat berkebun!','Mengapa saat bersepeda kita harus berhati-hati?','Ceritakan sikap baik Damar saat melakukan hobi bersepeda!','Sebutkan manfaat bermain sepak bola!','Mengapa kita tidak boleh lupa waktu saat melakukan hobi?','Sebutkan aturan yang harus dilakukan saat membaca di perpustakaan!','Mengapa kita harus menghargai hobi teman yang berbeda?','Jelaskan arti Bhinneka Tunggal Ika!','Sebutkan lima manfaat memiliki hobi!'];
+const uraianA=['Hobi adalah kegiatan yang disukai dan menyenangkan untuk mengisi waktu luang.','Karena hobi mengisi waktu luang dengan kegiatan baik dan bermanfaat.','Membaca buku, menggambar, menyanyi, atau memasak.','Karena membaca buku menambah wawasan, pengetahuan, dan ilmu baru.','Agar tulisan terlihat jelas dan mata tidak cepat lelah.','Pensil, penghapus, krayon, pensil warna, dan buku gambar.','Karena menggambar membutuhkan imajinasi dan membuat anak dapat membuat berbagai gambar.','Terus belajar, berlatih, dan tidak lupa waktu.','Karena menyanyi membuat hati senang.','Belajar teknik menyanyi dan berlatih dengan tekun.','Karena api kompor dapat membahayakan, menyebabkan luka, bahkan kebakaran.','Lingkungan menjadi asri, udara sejuk dan segar, serta dapat menanam bunga, buah, dan sayuran.','Karena di luar rumah ada bahaya seperti motor atau mobil.','Damar berpamitan, bersepeda sore hari, tidak lupa waktu, pulang pukul lima, dan membantu ibu.','Membuat badan sehat, menambah teman, melatih kerja sama, sportivitas, dan kebersamaan.','Agar tetap belajar, membantu orang tua, dan menjalankan kewajiban.','Tenang, mematuhi aturan, dan tidak berisik.','Karena hobi setiap orang berbeda-beda dan kita harus hidup rukun.','Berbeda-beda tetapi tetap satu jua.','Melatih keterampilan, meningkatkan kecerdasan, menjadi prestasi, membuat hati senang, menghindari kegiatan tidak baik, dan mengasah bakat.'];
+function render(){
+ document.getElementById('pg-list').innerHTML=pg.map((q,i)=>card(i+1,q[0],q[1].map((o,j)=>`<label class="option"><input type="radio" name="pg${i}" value="${j}"> ${String.fromCharCode(97+j)}. ${o}</label>`).join(''),`f-pg-${i}`)).join('');
+ document.getElementById('pgk-list').innerHTML=pgk.map((q,i)=>card(i+1,q[0],q[1].map((o,j)=>`<label class="option"><input type="checkbox" name="pgk${i}" value="${j}"> ${String.fromCharCode(97+j)}. ${o}</label>`).join(''),`f-pgk-${i}`)).join('');
+ document.getElementById('kategori-list').innerHTML=kat.map((q,i)=>card(i+1,q[0],`<select id="kat${i}"><option value="">Pilih kategori</option><option value="A">A - Hobi di rumah</option><option value="B">B - Hobi di luar rumah</option><option value="C">C - Hobi di sekolah</option></select>`,`f-kat-${i}`)).join('');
+ document.getElementById('isian-list').innerHTML=isian.map((q,i)=>card(i+1,q[0],`<input type="text" id="isi${i}" placeholder="Tulis jawabanmu...">`,`f-isi-${i}`)).join('');
+ document.getElementById('uraian-list').innerHTML=uraianQ.map((q,i)=>card(i+1,q,`<textarea id="urai${i}" placeholder="Tulis jawabanmu di sini..."></textarea><div id="f-urai-${i}" class="feedback"></div>`,``)).join('');
+}
+function card(n,title,body,fb){return `<div class="card"><span class="badge">Soal ${n}</span><div class="q-title">${title}</div><div class="options">${body}</div>${fb?`<div id="${fb}" class="feedback"></div>`:''}</div>`}
+function sameArr(a,b){return a.length===b.length && a.sort().every((v,i)=>v===b.sort()[i])}
+function checkAll(){let score=0,total=0;
+ pg.forEach((q,i)=>{total++;const v=document.querySelector(`input[name=pg${i}]:checked`);const ok=v&&+v.value===q[2];setFb(`f-pg-${i}`,ok,`Jawaban benar: ${String.fromCharCode(97+q[2])}. ${q[1][q[2]]}`);if(ok)score++;});
+ pgk.forEach((q,i)=>{total++;const vals=[...document.querySelectorAll(`input[name=pgk${i}]:checked`)].map(x=>+x.value);const ok=sameArr(vals,q[2].slice());setFb(`f-pgk-${i}`,ok,`Jawaban benar: ${q[2].map(x=>String.fromCharCode(97+x)).join(', ')}`);if(ok)score++;});
+ kat.forEach((q,i)=>{total++;const v=document.getElementById(`kat${i}`).value;const ok=v===q[1];setFb(`f-kat-${i}`,ok,`Jawaban benar: ${q[1]}`);if(ok)score++;});
+ isian.forEach((q,i)=>{total++;const v=(document.getElementById(`isi${i}`).value||'').trim().toLowerCase();const ok=q[1].includes(v);setFb(`f-isi-${i}`,ok,`Contoh jawaban: ${q[1][0]}`);if(ok)score++;});
+ uraianQ.forEach((q,i)=>{document.getElementById(`f-urai-${i}`).innerHTML=`<div class="answer-key card" style="margin-top:10px;padding:12px"><b>Contoh jawaban:</b> ${uraianA[i]}</div>`});
+ document.getElementById('score').textContent=`Skor objektif: ${score} / ${total}`;window.scrollTo({top:0,behavior:'smooth'});
+}
+function setFb(id,ok,msg){const el=document.getElementById(id);el.className='feedback '+(ok?'correct':'wrong');el.textContent=(ok?'Benar! ':'Belum tepat. ')+msg;}
+function resetAll(){document.querySelectorAll('input').forEach(i=>{if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value=''});document.querySelectorAll('textarea').forEach(t=>t.value='');document.querySelectorAll('select').forEach(s=>s.value='');document.querySelectorAll('.feedback').forEach(f=>{f.textContent='';f.className='feedback'});document.getElementById('score').textContent='Skor: -';}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('section').forEach(s=>s.classList.remove('active-section'));document.getElementById(btn.dataset.target).classList.add('active-section')}));
+render();
+</script>
+</body>
+</html>
